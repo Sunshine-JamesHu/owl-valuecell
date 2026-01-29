@@ -6,7 +6,18 @@
       "Bash(bun:*)",
       "Bash(bash:*)",
       "Bash(curl:*)",
-      "Bash(uv sync:*)"
+      "Bash(uv sync:*)",
+      "Bash(uv run valuecell/server/db/init_db.py:*)",
+      "Bash(AGENT_DEBUG_MODE=true uv run python:*)",
+      "Bash(netstat:*)",
+      "Bash(ss:*)",
+      "Bash(sh:*)",
+      "Bash(pkill:*)",
+      "Bash(ls:*)",
+      "WebSearch",
+      "Bash(grep:*)",
+      "Bash(uv run python:*)",
+      "Bash(ZHIPUAI_API_KEY=test_key uv run python:*)"
     ]
   }
 }

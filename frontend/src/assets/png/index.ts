@@ -36,6 +36,7 @@ export { default as MessageGroupDarkPng } from "./message-group-dark.png";
 export { default as AzurePng } from "./model-providers/azure.png";
 export { default as DashScopePng } from "./model-providers/dashscope.png";
 export { default as DeepSeekPng } from "./model-providers/deepseek.png";
+export { default as GLMPng } from "./model-providers/glm.png";
 export { default as GooglePng } from "./model-providers/google.png";
 export { default as OllamaPng } from "./model-providers/ollama.png";
 export { default as OpenAiPng } from "./model-providers/openai.png";

@@ -133,6 +133,7 @@ def create_models_router() -> APIRouter:
             "azure": "https://azure.microsoft.com/en-us/products/ai-foundry/models/openai/",
             "siliconflow": "https://cloud.siliconflow.cn/account/ak",
             "deepseek": "https://platform.deepseek.com/api_keys",
+            "glm": "https://open.bigmodel.cn/usercenter/apikeys",
             "dashscope": "https://bailian.console.aliyun.com/#/home",
             "ollama": None,
         }
@@ -788,6 +789,8 @@ def create_models_router() -> APIRouter:
                         "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
                         "openai_like",
                     )
+                if provider == "glm":
+                    return "https://open.bigmodel.cn/api/paas/v4/chat/completions", "openai_like"
                 if provider == "openai-compatible":
                     if base_url:
                         bu = _normalize_base_url(base_url)
@@ -806,6 +809,7 @@ def create_models_router() -> APIRouter:
                         "openrouter",
                         "deepseek",
                         "siliconflow",
+                        "glm",
                         "azure",
                         "google",
                     }:

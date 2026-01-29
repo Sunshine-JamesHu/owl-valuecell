@@ -503,6 +503,37 @@ class DeepSeekProvider(ModelProvider):
         )
 
 
+class GLMProvider(ModelProvider):
+    """ZhipuAI GLM model provider
+
+    GLM provides OpenAI-compatible API access to Chinese language models.
+    API Documentation: https://docs.bigmodel.cn/cn/api/introduction
+    """
+
+    def create_model(self, model_id: Optional[str] = None, **kwargs):
+        """Create GLM model via agno (OpenAI-compatible)"""
+        try:
+            from agno.models.openai import OpenAILike
+        except ImportError:
+            raise ImportError("agno package not installed")
+
+        model_id = model_id or self.config.default_model
+        params = {**self.config.parameters, **kwargs}
+
+        logger.info(f"Creating GLM model: {model_id}")
+
+        return OpenAILike(
+            id=model_id,
+            api_key=self.config.api_key,
+            base_url=self.config.base_url,
+            temperature=params.get("temperature"),
+            max_tokens=params.get("max_tokens"),
+            top_p=params.get("top_p"),
+            frequency_penalty=params.get("frequency_penalty", 0.0),
+            presence_penalty=params.get("presence_penalty", 0.0),
+        )
+
+
 class DashScopeProvider(ModelProvider):
     """DashScope model provider (native)"""
 
@@ -607,6 +638,7 @@ class ModelFactory:
         "openai": OpenAIProvider,
         "openai-compatible": OpenAICompatibleProvider,
         "deepseek": DeepSeekProvider,
+        "glm": GLMProvider,
         "dashscope": DashScopeProvider,
         "ollama": OllamaProvider,
     }

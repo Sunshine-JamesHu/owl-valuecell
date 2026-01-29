@@ -46,7 +46,11 @@ models:
     deepseek:
       config_file: "providers/deepseek.yaml"
       api_key_env: "DEEPSEEK_API_KEY"
-    
+
+    glm:
+      config_file: "providers/glm.yaml"
+      api_key_env: "ZHIPUAI_API_KEY"
+
     dashscope:
       config_file: "providers/dashscope.yaml"
       api_key_env: "DASHSCOPE_API_KEY"
